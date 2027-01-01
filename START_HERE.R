@@ -105,11 +105,6 @@ tnbc_results <- c(
 
 ## Step 4: show where the results are
 cat("\n", strrep("=", 78), "\n", sep = "")
-if (all(tnbc_results)) {
-  cat("FINISHED. Everything worked.\n\n")
-} else {
-  cat("FINISHED WITH ERRORS in:", paste(names(tnbc_results)[!tnbc_results], collapse = ", "), "\n\n")
-}
 cat("The results are in the folder:\n  ", file.path(tnbc_project, "out"), "\n\n", sep = "")
 cat("  out/1_data              stage 1: the patients and a piece of the data\n")
 cat("  out/2_quality_control   stage 2: quality control plots\n")
@@ -123,6 +118,13 @@ if (interactive() && all(tnbc_results)) {
   }
 }
 cat(strrep("=", 78), "\n", sep = "")
+
+## The last line says how it went, so that it is what stays on screen
+if (all(tnbc_results)) {
+  cat("FINISHED. Everything worked.\n")
+} else {
+  cat("FINISHED WITH ERRORS in:", paste(names(tnbc_results)[!tnbc_results], collapse = ", "), "\n")
+}
 
 ## Open the results folder in the file explorer (not during automated tests)
 if (interactive() || !nzchar(Sys.getenv("CI"))) {

@@ -83,14 +83,12 @@ En Mac: si un mensaje dice que RStudio se ha descargado de internet, pulsa **Abr
 
 RStudio tiene cuatro paneles. Solo necesitas dos.
 
-> **Sobre las capturas.** Se hicieron con una versión anterior de este proyecto: en tu pantalla cambian el nombre de la carpeta, los de algunos ficheros y el texto que pasa por la Console.
-
 1. En el panel de **abajo a la derecha**, pulsa la pestaña **Files**. Ves la lista de ficheros del proyecto.
-2. Pulsa `START_HERE.R`. Se abre en el panel de **arriba a la izquierda**.
+2. Pulsa `START_HERE.R`. Se abre en el panel de **arriba a la izquierda**. Si no lo ves, baja por la lista: está casi al final.
 
 ![Figura 1. RStudio nada más abrir el proyecto](docs/images/rstudio-1-open-start-here.png)
 
-**Figura 1.** RStudio nada más abrir el proyecto. Recuadrados en rojo, abajo a la derecha: la pestaña **Files** y el fichero `START_HERE.R` que tienes que pulsar.
+**Figura 1.** RStudio nada más abrir el proyecto. Recuadrados en rojo, abajo a la derecha: la pestaña **Files** y el fichero `START_HERE.R` que tienes que pulsar. En la captura, la lista de ficheros está bajada hasta el final.
 
 3. En el panel de arriba a la izquierda, pulsa el botón **Source** (esquina superior derecha de ese panel).
 
@@ -107,9 +105,9 @@ Mientras trabaja:
 - Una pequeña señal roja de **STOP** arriba a la derecha de la Console significa que sigue trabajando.
 - La primera vez descarga los paquetes de R y los datos del estudio (73 MB), y eso tarda de 5 a 15 minutos. Las siguientes veces tarda alrededor de un minuto.
 
-![Figura 3. RStudio mientras se ejecuta el análisis: pasan números por la Console (abajo a l](docs/images/rstudio-3-working.png)
+![Figura 3. RStudio mientras se ejecuta el análisis: pasa texto por la Console](docs/images/rstudio-3-working.png)
 
-**Figura 3.** RStudio mientras se ejecuta el análisis: pasan números por la Console (abajo a la izquierda) y en su esquina superior derecha se ve la señal roja de STOP.
+**Figura 3.** RStudio mientras se ejecuta el análisis: pasa texto por la Console (abajo a la izquierda) y en su esquina superior derecha se ve la señal roja de STOP.
 
 Ha terminado cuando ves esto al final de la Console:
 
@@ -119,7 +117,7 @@ FINISHED. Everything worked.
 
 ![Figura 4. El análisis ha terminado: la Console muestra FINISHED](docs/images/rstudio-4-finished.png)
 
-**Figura 4.** El análisis ha terminado: la Console muestra `FINISHED. Everything worked.` (recuadrado en rojo) y en la pestaña Files ha aparecido una carpeta nueva llamada `out`.
+**Figura 4.** El análisis ha terminado: la Console muestra `FINISHED. Everything worked.` (recuadrado en rojo) y en la pestaña Files ha aparecido una carpeta nueva llamada `out`. Arriba a la derecha, el panel Environment muestra las tablas del análisis; en la captura sus tamaños están difuminados a propósito, los verás en tu pantalla.
 
 Se abre sola una ventana con la carpeta `out`. Esa carpeta contiene todos los resultados.
 
