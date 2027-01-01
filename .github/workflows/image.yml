@@ -1,0 +1,61 @@
+name: image
+
+# Builds the fallback image of 01_INSTALACION.md (plan B), tries it with the commands of the
+# guide and, only if they work, publishes it to ghcr.io.
+on:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - renv.lock
+      - renv/activate.R
+      - renv/settings.json
+      - .Rprofile
+      - .github/workflows/image.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the image
+        run: docker build --platform linux/amd64 -t limma-practical .
+
+      - name: Every package of the practical is already in the image
+        run: |
+          docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
+              -v "$PWD":/practical limma-practical Rscript scripts/setup-environment.R | tee setup.log
+          grep -q "Nothing to do" setup.log
+          rm setup.log
+
+      - name: The analysis runs in the container and writes its results to the folder
+        run: |
+          docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
+              -v "$PWD":/practical limma-practical Rscript START_HERE.R
+          test -s out/1_data/patients.txt
+          test -s out/2_quality_control/5_PCA.png
+          test -s out/3_genes/DE_standard.txt
+          test -s out/4_pathways/enrichment_hallmark.png
+
+      - name: Publish the image
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "${GITHUB_TOKEN}" | docker login ghcr.io --username "${GITHUB_ACTOR}" --password-stdin
+          for tag in latest "${GITHUB_SHA::7}"; do
+            docker tag limma-practical "${IMAGE}:${tag}"
+            docker push "${IMAGE}:${tag}"
+          done

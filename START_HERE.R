@@ -131,7 +131,8 @@ if (interactive() || !nzchar(Sys.getenv("CI"))) {
     switch(Sys.info()[["sysname"]],
            Windows = shell.exec(tnbc_out),
            Darwin  = system2("open", shQuote(tnbc_out)),
-           system2("xdg-open", shQuote(tnbc_out), wait = FALSE))
+           ## Linux: only when there is a desktop to open it with (not in a container)
+           if (nzchar(Sys.which("xdg-open"))) system2("xdg-open", shQuote(tnbc_out), wait = FALSE))
   }, silent = TRUE)
 }
 

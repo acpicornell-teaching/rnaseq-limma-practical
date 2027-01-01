@@ -1,0 +1,8 @@
+# The image is built from the lock file and the files that start renv. Nothing else of the
+# repository may enter the build context: in a clone unlocked with git-crypt the answers to
+# the questions are in clear.
+*
+!renv.lock
+!.Rprofile
+!renv/activate.R
+!renv/settings.json

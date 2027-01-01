@@ -212,3 +212,56 @@ Todo está dentro de la carpeta `out`, que está dentro de la carpeta del proyec
 - [ ] La carpeta `out` tiene cuatro carpetas dentro, y hay imágenes en `2_quality_control`
 - [ ] He leído la Parte 2 de [02_GUIA_PRACTICA.md](02_GUIA_PRACTICA.md) (las cinco ideas)
 - [ ] Llevo el portátil cargado y el cargador
+
+---
+
+## Plan B: usar Docker
+
+Solo si los paquetes de R no se instalan en tu ordenador y [Problemas y soluciones](#problemas-y-soluciones) no lo arregla. **Avisa antes al profesor:** este camino sí usa la terminal, y no se usa RStudio.
+
+Tendrás el mismo R y los mismos paquetes, pero dentro de un contenedor de Docker. El análisis se ejecuta con una orden, y las figuras y las tablas aparecen igualmente en la carpeta `out` de la práctica.
+
+1. Instala [Docker Desktop](https://docs.docker.com/get-started/get-docker/) y ábrelo.
+2. Abre una terminal **situada en la carpeta de la práctica**, como se explica en [Alternativa: ejecutarlo todo de una vez desde una terminal](#alternativa-ejecutarlo-todo-de-una-vez-desde-una-terminal). En Windows, escribe `powershell` en lugar de `cmd`.
+3. Descarga la imagen (unos 430 MB). Se hace una sola vez:
+
+   ```bash
+   docker pull --platform linux/amd64 ghcr.io/acpicornell-teaching/rnaseq-limma-practical
+   docker tag ghcr.io/acpicornell-teaching/rnaseq-limma-practical limma-practical
+   ```
+
+   Si la descarga falla, puedes construirla tú en su lugar (unos minutos):
+   `docker build --platform linux/amd64 -t limma-practical .`
+
+4. Ejecuta el análisis.
+
+   **Mac y Linux:**
+   ```bash
+   docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
+       -v "$PWD":/practical limma-practical Rscript START_HERE.R
+   ```
+
+   **Windows (PowerShell):**
+   ```powershell
+   docker run --rm --platform linux/amd64 -v "${PWD}:/practical" limma-practical Rscript START_HERE.R
+   ```
+
+   Pasa el mismo texto que en RStudio y termina con `FINISHED. Everything worked.` La carpeta `out` aparece dentro de la carpeta de la práctica; ábrela desde el Finder o el Explorador de archivos.
+
+Para escribir órdenes de R (Parte 2, idea 5), abre R dentro del contenedor y ejecuta el análisis desde ahí:
+
+```bash
+docker run --rm -it --platform linux/amd64 --user "$(id -u):$(id -g)" \
+    -v "$PWD":/practical limma-practical
+```
+
+En Windows, quita `--user "$(id -u):$(id -g)"` y escribe `"${PWD}:/practical"`. Ya dentro de R:
+
+```r
+source("START_HERE.R")
+head(top)
+```
+
+Aquí no hay panel *Environment*: para ver una tabla, escribe su nombre dentro de `head()`. Para salir de R, escribe `q()`.
+
+En un Mac con Apple silicon va algo más lento que la instalación normal.

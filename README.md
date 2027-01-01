@@ -17,6 +17,9 @@ Sigue los documentos en este orden, de arriba abajo:
 
 `04_SOLUCIONES.md` y la carpeta `soluciones/` están cifrados: se ven como ficheros ilegibles. Es lo esperado, y no tienes que descifrar nada.
 
+¿Los paquetes de R del paso 1 no se instalan en tu ordenador? La guía de instalación tiene un
+[plan B con Docker](01_INSTALACION.md#plan-b-usar-docker).
+
 ## Requisitos
 
 - **Windows** o **macOS**, con [R](https://cran.r-project.org) y [RStudio](https://posit.co/download/rstudio-desktop/) (gratuitos). No hacen falta permisos de administrador
@@ -61,6 +64,7 @@ rnaseq-limma-practical/
 ├── data/                    # Conjuntos de genes (MSigDB); aquí se guardan los datos descargados
 ├── docs/images/             # Capturas y esquemas de las guías
 ├── renv.lock                # Versiones exactas de los paquetes de R
+├── Dockerfile               # Plan B: el mismo R y los mismos paquetes en un contenedor de Docker
 ├── soluciones/              # Material del profesor y solución del reto (cifrado)
 ├── tools/                   # Comprobaciones del repositorio
 └── out/                     # Resultados (se crea al ejecutar el análisis)
