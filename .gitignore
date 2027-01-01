@@ -1,0 +1,46 @@
+# R-specific files
+.Rhistory
+.RData
+.Rproj.user
+
+# renv - keep lock file but ignore library
+renv/library/
+renv/local/
+renv/cellar/
+renv/lock/
+renv/python/
+renv/sandbox/
+renv/staging/
+# Keep these renv files (don't ignore):
+# renv.lock
+# renv/activate.R
+# renv/settings.json
+# .Rprofile
+
+# Output directory
+out/
+
+# System and editor files
+.DS_Store
+._*
+Thumbs.db
+.Rapp.history
+Rplots.pdf
+
+# Local configuration
+.claude/
+
+# Temporary files
+*~
+*.swp
+*.swo
+
+# Package development files
+*.o
+*.so
+*.dll
+
+# GEO data: downloaded by scripts/00_get_data.R, never committed
+data/*.gz
+data/*.rds
+data/*.part

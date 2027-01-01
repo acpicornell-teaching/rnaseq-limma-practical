@@ -1,0 +1,4 @@
+# The answers to the questions are stored encrypted (git-crypt).
+04_SOLUCIONES.md filter=git-crypt diff=git-crypt
+soluciones/** filter=git-crypt diff=git-crypt
+.gitattributes !filter !diff

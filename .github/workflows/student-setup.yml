@@ -1,0 +1,92 @@
+name: student-setup
+
+# Runs START_HERE.R exactly as a student would, on a clean Windows, macOS and
+# Linux machine with the current R release and no packages installed. It checks
+# that the packages install without compiling anything on Windows and macOS, that
+# the data download from GEO works and that the analysis produces its results.
+#
+# Uses GitHub-hosted runners. It does not test the RStudio interface itself.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'START_HERE.R'
+      - 'scripts/**'
+      - 'data/**'
+      - 'renv/activate.R'
+      - '.Rprofile'
+      - '.github/workflows/student-setup.yml'
+  pull_request:
+    paths:
+      - 'START_HERE.R'
+      - 'scripts/**'
+      - 'data/**'
+      - 'renv/activate.R'
+      - '.Rprofile'
+      - '.github/workflows/student-setup.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: student-setup-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  start-here:
+    name: ${{ matrix.os }} (R ${{ matrix.r }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+        r: [release]
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # No Rtools on Windows: students do not have it
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
+        with:
+          r-version: ${{ matrix.r }}
+          rtools-version: none
+          windows-path-include-rtools: false
+          use-public-rspm: false
+
+      - name: Run START_HERE.R
+        shell: bash
+        run: Rscript -e 'source("START_HERE.R")'
+
+      - name: Check results
+        shell: bash
+        run: |
+          for f in \
+            out/1_data/patients.txt \
+            out/2_quality_control/5_PCA.png \
+            out/3_genes/DE_standard.txt \
+            out/3_genes/DE_treat.txt \
+            out/3_genes/2_volcano.png \
+            out/3_genes/5_heatmap_top50.png \
+            out/4_pathways/camera_hallmark_significant.txt \
+            out/4_pathways/camera_reactome_significant.txt \
+            out/4_pathways/fgsea_hallmark_significant.txt \
+            out/4_pathways/enrichment_hallmark.png
+          do
+            test -s "$f" || { echo "MISSING OR EMPTY: $f"; exit 1; }
+          done
+          find out -type f | sort
+          cat out/session_info.txt
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: out-${{ matrix.os }}-R-${{ matrix.r }}
+          path: out/
+          retention-days: 7
+          if-no-files-found: warn

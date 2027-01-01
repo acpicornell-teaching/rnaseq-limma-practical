@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Blocks a push that would publish an answer to the exercises in clear.
+# Enable it once in every clone you push from:
+#
+#   git config core.hooksPath .githooks
+#
+# git gives one line per ref on standard input: <local ref> <local sha> <remote ref> <remote sha>.
+set -euo pipefail
+
+remote="$1"
+zero="0000000000000000000000000000000000000000"
+
+while read -r _ local_sha _ remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue                      # a branch is being deleted
+  if [ "$remote_sha" != "$zero" ] && git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+    range=("$remote_sha..$local_sha")                         # only the new commits
+  else
+    range=("$local_sha" --not "--remotes=$remote")            # new branch: what the remote lacks
+  fi
+  if ! tools/check_repo.sh "${range[@]}"; then
+    echo "pre-push: push to '$remote' blocked. Nothing was sent." >&2
+    exit 1
+  fi
+done
