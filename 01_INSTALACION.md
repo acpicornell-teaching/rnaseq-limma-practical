@@ -2,14 +2,6 @@
 
 Esta es la **Parte 1** de la práctica: instalar dos programas gratuitos, descargar la práctica y ejecutar el análisis con un solo botón. **No necesitas saber programar**, ni usar la terminal, ni tener permisos de administrador.
 
-## Plataformas soportadas
-
-| Sistema | Soporte |
-|---------|---------|
-| **Windows** | Sí, con RStudio |
-| **macOS** | Sí, con RStudio (Apple silicon e Intel) |
-| **Linux** | Sí, pero los paquetes de R se compilan: consulta el [README](README.md) |
-
 | Paso | Qué haces | Tiempo |
 |:-----|:-------------------------------|:------|
 | 1 | Instalar R | 5 min |
@@ -22,6 +14,14 @@ Esta es la **Parte 1** de la práctica: instalar dos programas gratuitos, descar
 Si algo no funciona, ve a la sección [Problemas y soluciones](#problemas-y-soluciones), al final.
 
 **Haz esta parte en casa, antes de la clase.** Necesita buena conexión a internet y unos 30 minutos, casi todo de espera. En clase no hay tiempo para instalar.
+
+## Plataformas soportadas
+
+| Sistema | Soporte |
+|---------|---------|
+| **Windows** | Sí, con RStudio |
+| **macOS** | Sí, con RStudio (Apple silicon e Intel) |
+| **Linux** | Sí, pero los paquetes de R se compilan: consulta el [README](README.md) |
 
 ## Paso 1. Instalar R
 
@@ -121,7 +121,7 @@ FINISHED. Everything worked.
 
 Se abre sola una ventana con la carpeta `out`. Esa carpeta contiene todos los resultados.
 
-**La Parte 1 está hecha.** Puedes cerrar RStudio, o dejarlo abierto para seguir con la Parte 2, que está en [02_GUIA_PRACTICA.md](02_GUIA_PRACTICA.md). Si pregunta si quieres guardar algo, responde **Don't Save**.
+**La Parte 1 está hecha.** Puedes cerrar RStudio, o dejarlo abierto para seguir con la [Parte 2](02_GUIA_PRACTICA.md#parte-2-cinco-ideas-antes-de-mirar-los-resultados). Si pregunta si quieres guardar algo, responde **Don't Save**.
 
 ## Alternativa: ejecutarlo todo de una vez desde una terminal
 
@@ -166,11 +166,11 @@ Todo está dentro de la carpeta `out`, que está dentro de la carpeta del proyec
 | `out/4_pathways` | 4. Rutas | Ocho tablas con una fila por ruta (grupo de genes) y una figura |
 
 - **Las figuras** son imágenes (ficheros `.png`). Se abren con doble clic. Desde RStudio: en la pestaña **Files** (abajo a la derecha) pulsa `out`, luego la carpeta de la etapa y luego la imagen.
-- **Las tablas** son ficheros de texto (`.txt`). Lo más cómodo es mirarlas dentro de RStudio, como se explica en la Parte 2 ([02_GUIA_PRACTICA.md](02_GUIA_PRACTICA.md), idea 5).
+- **Las tablas** son ficheros de texto (`.txt`). Lo más cómodo es mirarlas dentro de RStudio, como se explica en la [idea 5 de la Parte 2](02_GUIA_PRACTICA.md#idea-5-r-y-rstudio-en-diez-minutos).
 
 > **Excel.** Evita abrir las tablas con Excel en un ordenador configurado en español: Excel puede leer mal los puntos decimales y mostrar números equivocados.
 
-**Ya está todo instalado y ejecutado. Siguiente paso: [02_GUIA_PRACTICA.md](02_GUIA_PRACTICA.md).**
+**Ya está todo instalado y ejecutado. Siguiente paso: la [Parte 2](02_GUIA_PRACTICA.md#parte-2-cinco-ideas-antes-de-mirar-los-resultados).**
 
 ---
 
@@ -208,7 +208,7 @@ Todo está dentro de la carpeta `out`, que está dentro de la carpeta del proyec
 - [ ] La carpeta del proyecto está descomprimida en mi Escritorio
 - [ ] He pulsado **Source** en `START_HERE.R` y he visto `FINISHED. Everything worked.`
 - [ ] La carpeta `out` tiene cuatro carpetas dentro, y hay imágenes en `2_quality_control`
-- [ ] He leído la Parte 2 de [02_GUIA_PRACTICA.md](02_GUIA_PRACTICA.md) (las cinco ideas)
+- [ ] He leído las cinco ideas de la [Parte 2](02_GUIA_PRACTICA.md#parte-2-cinco-ideas-antes-de-mirar-los-resultados)
 - [ ] Llevo el portátil cargado y el cargador
 
 ---

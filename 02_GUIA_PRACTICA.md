@@ -66,12 +66,12 @@ El programa, las carpetas de resultados, esta guía y la clase siguen las mismas
 
 | Parte | Qué es | Cuándo |
 |:-----------|:---------------------------------------------|:--------------------|
-| **Parte 1** | Instalar los programas y ejecutar el análisis: [01_INSTALACION.md](01_INSTALACION.md) | En casa, **antes** de la clase |
+| **Parte 1** | [Instalar los programas y ejecutar el análisis](01_INSTALACION.md) | En casa, **antes** de la clase |
 | **Parte 2** | Cinco ideas que necesitas para entender los resultados | En casa, antes de la clase (20 minutos de lectura) |
 | **Parte 3** | El análisis, etapa por etapa, con las 16 preguntas | En clase, y se termina en casa |
 | **Parte 4** | El reto: cambiar el análisis para responder a una pregunta nueva | En casa, después de la clase |
 
-Al final hay un **glosario** con todas las palabras nuevas. Si algo no funciona, la guía de instalación tiene una sección de [problemas y soluciones](01_INSTALACION.md#problemas-y-soluciones).
+Al final hay un **glosario** con todas las palabras nuevas. Si algo no funciona, mira [Problemas y soluciones](01_INSTALACION.md#problemas-y-soluciones).
 
 > **Qué explica la guía y qué no.** La guía explica qué es cada cosa, por qué se hace y cómo se lee cada figura. No dice lo que se ve en **tus** resultados ni lo que significa: eso es lo que se te pregunta.
 
